@@ -1,0 +1,98 @@
+PROGRAM RobloxTopUp
+
+    CETAK judul "ROBLOX TOP UP APP"
+
+    CETAK "Enter your Roblox username: "
+    INPUT username
+
+    repeat <- "y"
+
+    WHILE repeat = "y" OR repeat = "Y" DO
+
+        CETAK "=== SELECT A ROBUX PACKAGE ==="
+        CETAK "1. 80 Robux - Rp15.000"
+        CETAK "2. 400 Robux - Rp75.000"
+        CETAK "3. 800 Robux - Rp149.000"
+        CETAK "4. 1700 Robux - Rp299.000"
+
+        CETAK "Select a package (1-4): "
+        INPUT choice
+
+        valid <- TRUE
+
+        CASE choice OF
+            1: robux <- 80
+               price <- 15000
+
+            2: robux <- 400
+               price <- 75000
+
+            3: robux <- 800
+               price <- 149000
+
+            4: robux <- 1700
+               price <- 299000
+
+            LAINNYA:
+                CETAK "Invalid package selection!"
+                valid <- FALSE
+        END CASE
+
+        IF valid = TRUE THEN
+
+            CETAK "Enter the number of packages: "
+            INPUT amount
+
+            IF amount > 0 THEN
+
+                total <- price * amount
+
+                CETAK "=== ORDER DETAILS ==="
+                CETAK "Username : ", username
+                CETAK "Robux    : ", robux * amount
+                CETAK "Amount   : ", amount
+                CETAK "Total    : Rp", total
+
+                CETAK "=== PAYMENT METHOD ==="
+                CETAK "1. QRIS"
+                CETAK "2. Bank Transfer"
+
+                CETAK "Select payment method (1-2): "
+                INPUT payment
+
+                CASE payment OF
+
+                    1:
+                        CETAK "=== PEMBAYARAN QRIS ==="
+                        CETAK "Total pembayaran: Rp", total
+                        CETAK "Membuka gambar QRIS..."
+                        CETAK "Pastikan nama merchant adalah GONDRONG TOPUP."
+                        CETAK "Masukkan nominal sesuai total pembayaran."
+                        CETAK "Program belum memverifikasi pembayaran secara otomatis."
+
+                    2:
+                        CETAK "=== BANK TRANSFER ==="
+                        CETAK "Account Number: 67076067"
+                        CETAK "Transfer amount: Rp", total
+                        CETAK "Pastikan nama penerima dan nomor rekening benar."
+                        CETAK "Program belum memverifikasi pembayaran secara otomatis."
+
+                    LAINNYA:
+                        CETAK "Invalid payment method!"
+
+                END CASE
+
+            ELSE
+                CETAK "Number of packages must be more than 0!"
+            END IF
+
+        END IF
+
+        CETAK "Top up again? (y/n): "
+        INPUT repeat
+
+    END WHILE
+
+    CETAK "Thank you for using Roblox Top Up App!"
+
+END PROGRAM
